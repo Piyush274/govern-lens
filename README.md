@@ -72,10 +72,11 @@ cd web; npm run lint; npm run build
 
 ## Deploy (Vercel and Neon)
 
-1. Create a Postgres database on Neon and copy its pooled connection string.
-2. Create a Vercel project with root directory `api`. Set `DATABASE_URL`, `JWT_SECRET`, `COOKIE_SECURE=true` and `ALLOWED_ORIGINS` (the web app's URL).
-3. Create a second Vercel project with root directory `web`. Set `API_URL` to the API's URL, then redeploy if you change it, because it is read at build time.
-4. From `api`, run `alembic upgrade head` with `DATABASE_URL` set to the Neon database. Run `python -m app.seed` too for demo data, with your own `SEED_PASSWORD`.
+1. Create two Vercel projects from this repository, with root directories `api` and `web`.
+2. In the `api` project, add a Neon database from the Storage tab. It sets `DATABASE_URL`.
+3. In the `api` project, set `JWT_SECRET`, `COOKIE_SECURE=true` and `ALLOWED_ORIGINS` (the web app's URL), and the build command `python -m app.release`. This runs the migrations on each build.
+4. For demo data, also set `SEED_EMAIL` and `SEED_PASSWORD` in the `api` project. Choose your own password.
+5. In the `web` project, set `API_URL` to the API's URL. It is read at build time, so redeploy if it changes.
 
 ## Screenshots
 
