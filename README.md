@@ -2,6 +2,8 @@
 
 A small AI governance application: register an AI system, assess its risks, and track how each one is addressed. The demo case is an AI recruitment screening tool.
 
+**Live demo:** https://govern-lens.vercel.app. Create your own account, or use the demo login shared with the link.
+
 ![Dashboard](docs/screenshots/2-dashboard.png)
 
 ## Features
