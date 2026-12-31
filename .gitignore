@@ -1,0 +1,11 @@
+# The employer's brief and local tooling stay out of the repository
+ProjectDetails.txt
+
+.venv/
+__pycache__/
+.pytest_cache/
+*.db
+.env
+.env.local
+node_modules/
+.next/

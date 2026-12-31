@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Tokens from design-briefs/ai-governance.md. Light theme only, by design. */
+@theme {
+  --color-canvas: #f8fafc;
+  --color-card: #ffffff;
+  --color-ink: #1e293b;
+  --color-muted: #475569;
+  --color-line: #e2e8f0;
+  --color-field: #64748b;
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-tint: #eff6ff;
+  --color-low: #166534;
+  --color-low-tint: #dcfce7;
+  --color-medium: #92400e;
+  --color-medium-tint: #fef3c7;
+  --color-high: #b91c1c;
+  --color-high-tint: #fee2e2;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+button:not(:disabled),
+summary {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

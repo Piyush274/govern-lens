@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: governlens
+      POSTGRES_PASSWORD: governlens # local development only
+      POSTGRES_DB: governlens
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U governlens"]
+      interval: 5s
+      retries: 10
+volumes:
+  pgdata:
