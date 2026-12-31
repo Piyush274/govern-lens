@@ -3,13 +3,26 @@
 import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { api, ApiError } from "@/lib/api";
+import { api, ApiError, useApi } from "@/lib/api";
 import { Button, card, ErrorNote, Field } from "./ui";
 
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const [error, setError] = useState<ApiError>();
   const [busy, setBusy] = useState(false);
   const creating = mode === "register";
+  const { data: demo } = useApi<{ enabled: boolean }>("/auth/demo");
+
+  async function openDemo() {
+    setBusy(true);
+    setError(undefined);
+    try {
+      await api("/auth/demo", "POST");
+      window.location.assign("/");
+    } catch (reason) {
+      setError(reason as ApiError);
+      setBusy(false);
+    }
+  }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -35,8 +48,19 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         <p className="mt-1 mb-6 text-muted">
           {creating ? "Start assessing the AI systems you are responsible for." : "Continue your AI risk assessments."}
         </p>
-        <form onSubmit={submit} className="space-y-4">
-          <ErrorNote message={error?.message} />
+        <ErrorNote message={error?.message} />
+        {demo?.enabled && !creating && (
+          <div className="mt-4 mb-6 rounded-lg border border-line bg-tint p-4">
+            <p className="text-sm font-semibold">Reviewing for Palnova AI?</p>
+            <p className="mt-1 mb-3 text-sm text-muted">
+              Open a shared account with example data. No sign-up or password needed.
+            </p>
+            <Button onClick={openDemo} disabled={busy} className="w-full">
+              Log in with demo account
+            </Button>
+          </div>
+        )}
+        <form onSubmit={submit} className="mt-4 space-y-4">
           <Field label="Email" name="email" type="email" autoComplete="email" required maxLength={254} error={error?.fields.email} />
           <Field
             label="Password"
@@ -49,7 +73,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
             hint={creating ? "At least 10 characters." : undefined}
             error={error?.fields.password}
           />
-          <Button type="submit" disabled={busy} className="w-full">
+          <Button type="submit" variant={demo?.enabled && !creating ? "secondary" : "primary"} disabled={busy} className="w-full">
             {busy ? "Please wait…" : creating ? "Create account" : "Sign in"}
           </Button>
         </form>
@@ -58,6 +82,11 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         {creating ? "Already have an account?" : "New here?"}{" "}
         <Link href={creating ? "/login" : "/register"} className="font-semibold text-primary underline">
           {creating ? "Sign in" : "Create an account"}
+        </Link>
+      </p>
+      <p className="mt-2 text-center text-sm">
+        <Link href="/flowchart" className="inline-flex min-h-11 items-center font-semibold text-primary underline">
+          See how GovernLens works
         </Link>
       </p>
     </main>

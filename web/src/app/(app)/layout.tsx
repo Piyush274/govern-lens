@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutDashboard, LogOut, PlusCircle, ShieldCheck } from "lucide-react";
+import { LayoutDashboard, LogOut, PlusCircle, ShieldCheck, Workflow } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { api, useApi } from "@/lib/api";
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui";
 const NAV = [
   { href: "/", label: "Dashboard", Icon: LayoutDashboard },
   { href: "/systems/new", label: "Register system", Icon: PlusCircle },
+  { href: "/flowchart", label: "How it works", Icon: Workflow },
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {

@@ -12,6 +12,9 @@ class Settings(BaseSettings):
     cookie_secure: bool = True
     allowed_origins: str = "http://localhost:3100"
     session_hours: int = 8
+    # One-click sign-in to the seeded demo account (SEED_EMAIL). Off unless switched on.
+    demo_login: bool = False
+    seed_email: str = ""
 
     @field_validator("database_url")
     @classmethod

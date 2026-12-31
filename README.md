@@ -2,7 +2,7 @@
 
 A small AI governance application: register an AI system, assess its risks, and track how each one is addressed. The demo case is an AI recruitment screening tool.
 
-**Live demo:** https://govern-lens.vercel.app. Create your own account, or use the demo login shared with the link.
+**Live demo:** https://govern-lens.vercel.app. Click **Log in with demo account** (no password), or create your own. [How it works](https://govern-lens.vercel.app/flowchart) shows the workflow.
 
 ![Dashboard](docs/screenshots/2-dashboard.png)
 
@@ -77,7 +77,7 @@ cd web; npm run lint; npm run build
 1. Create two Vercel projects from this repository, with root directories `api` and `web`.
 2. In the `api` project, add a Neon database from the Storage tab. It sets `DATABASE_URL`.
 3. In the `api` project, set `JWT_SECRET`, `COOKIE_SECURE=true` and `ALLOWED_ORIGINS` (the web app's URL), and the build command `python -m app.release`. This runs the migrations on each build.
-4. For demo data, also set `SEED_EMAIL` and `SEED_PASSWORD` in the `api` project. Choose your own password.
+4. For demo data, also set `SEED_EMAIL` and `SEED_PASSWORD` in the `api` project. Choose your own password. Add `DEMO_LOGIN=true` to show a one-click demo sign-in. Anyone who opens the site can then use and edit that shared account, so keep real data out of it.
 5. In the `web` project, set `API_URL` to the API's URL. It is read at build time, so redeploy if it changes.
 
 ## Screenshots
