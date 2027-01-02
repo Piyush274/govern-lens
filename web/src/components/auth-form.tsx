@@ -4,6 +4,7 @@ import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { api, ApiError, useApi } from "@/lib/api";
+import { AuthShowcase } from "./auth-showcase";
 import { Button, card, ErrorNote, Field } from "./ui";
 
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
@@ -39,7 +40,9 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-10">
+    <div className="min-h-screen lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+    <AuthShowcase />
+    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-4 py-10">
       <p className="mb-6 flex items-center gap-2 text-lg font-bold">
         <ShieldCheck aria-hidden className="size-6 text-primary" /> GovernLens
       </p>
@@ -90,5 +93,6 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         </Link>
       </p>
     </main>
+    </div>
   );
 }

@@ -1,16 +1,16 @@
 "use client";
 
-import { CheckCircle2, Pencil, PlusCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Pencil, PlusCircle } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import { ActionItem } from "@/components/action-item";
 import { ConfirmButton } from "@/components/confirm-button";
-import { Coverage } from "@/components/coverage";
+import { CategoryTiles } from "@/components/coverage";
 import { RiskCard } from "@/components/risk-card";
 import { RiskForm } from "@/components/risk-form";
 import { SystemForm } from "@/components/system-form";
-import { Button, buttonClass, card, ErrorNote, formatDate, LevelBadge, Loading, STATUS_LABEL } from "@/components/ui";
+import { Button, buttonClass, card, ErrorNote, formatDate, LevelBadge, Loading, Progress, STATUS_LABEL } from "@/components/ui";
 import { api, ApiError, useApi } from "@/lib/api";
 import { CATEGORIES, type Action, type ActionKind, type Catalogue, type Category, type SystemDetail } from "@/lib/types";
 
@@ -21,6 +21,9 @@ const PLAN: [ActionKind, string, string][] = [
   ["oversight", "Human oversight", "Who can check, override or stop the system."],
   ["review", "Regular review", "When each risk is looked at again."],
 ];
+
+// Defined once so it runs only when the form appears, not on every render.
+const reveal = (form: HTMLDivElement | null) => form?.scrollIntoView({ block: "start" });
 
 export default function SystemPage() {
   const { id } = useParams<{ id: string }>();
@@ -70,6 +73,9 @@ export default function SystemPage() {
 
   return (
     <div className="space-y-6">
+      <Link href="/" className="-mb-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-muted hover:text-primary">
+        <ArrowLeft aria-hidden className="size-4" /> Dashboard
+      </Link>
       <section className={`${card} p-5 sm:p-6`}>
         {editing ? (
           <SystemForm system={system} onSaved={(s) => { setData(s); setEditing(false); }} onCancel={() => setEditing(false)} />
@@ -83,7 +89,7 @@ export default function SystemPage() {
             <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-3">
               <div><dt className="text-muted">Industry</dt><dd className="font-semibold break-words">{system.industry}</dd></div>
               <div><dt className="text-muted">Intended users</dt><dd className="font-semibold break-words">{system.intended_users}</dd></div>
-              <div><dt className="mb-1 text-muted">Assessment coverage</dt><dd><Coverage coverage={system.coverage} /></dd></div>
+              <div><dt className="mb-1 text-muted">Action progress</dt><dd><Progress done={system.actions_done} total={system.actions_total} /></dd></div>
             </dl>
             <div className="mt-4 flex flex-wrap justify-end gap-1">
               <Button variant="quiet" onClick={() => setEditing(true)}><Pencil aria-hidden className="size-4" /> Edit details</Button>
@@ -92,6 +98,12 @@ export default function SystemPage() {
           </>
         )}
       </section>
+
+      <CategoryTiles
+        coverage={system.coverage}
+        risks={system.risks}
+        onAdd={(category) => { setTab("risks"); setAdding(category); }}
+      />
 
       <section className={`${card} flex flex-wrap items-center gap-4 p-5`}>
         <div className="min-w-0 flex-1 basis-64">
@@ -133,7 +145,7 @@ export default function SystemPage() {
       {tab === "risks" && (
         <div className="space-y-4">
           {adding ? (
-            <div className={`${card} p-5`}>
+            <div key={adding} ref={reveal} className={`${card} scroll-mt-4 p-5`}>
               <RiskForm
                 systemId={system.id}
                 catalogue={catalogue}

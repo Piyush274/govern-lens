@@ -101,6 +101,20 @@ export function LevelBadge({ level }: { level: OverallLevel }) {
   );
 }
 
+export function Progress({ done, total }: { done: number; total: number }) {
+  if (total === 0) return <span className="text-sm text-muted">No actions yet</span>;
+  return (
+    <span className="block">
+      <span className="block text-sm tabular-nums">
+        <span className="font-semibold">{done}</span> <span className="text-muted">of {total} actions</span>
+      </span>
+      <span aria-hidden className="mt-1 block h-1.5 overflow-hidden rounded-full bg-line">
+        <span className="block h-full rounded-full bg-primary transition-[width]" style={{ width: `${(done / total) * 100}%` }} />
+      </span>
+    </span>
+  );
+}
+
 export const STATUS_LABEL: Record<AssessmentStatus, string> = {
   not_started: "Not started",
   in_progress: "In progress",
